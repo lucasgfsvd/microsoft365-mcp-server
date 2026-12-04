@@ -17,11 +17,11 @@ purpose = "Your own MCP server exposing 139 tools over Microsoft 365 (Mail, Cale
 stage = "active"
 
 # The date this file was last made true.
-updated = 2026-10-21
+updated = 2026-12-04
 
 # The real next moves, most important first - taken from this repo's docs.
 next_actions = [
-  "Work through the open Dependabot PRs: close #37 (sdk), #38 (proxy-addr) and #41 (hono), which the audit fix superseded, then rebase and merge or close the other 16 (#22-#36, #39, #40); the majors (typescript 7, commander 15, @types/node 26, the action bumps) each need their own CI run.",
+  "Decide the held major bumps, each on its own branch with the local gates (CI is billing-blocked): typescript 7 (#26), commander 15 (#31), @types/node 26 (#36), and the action majors actions/checkout 7 (#23), actions/setup-node 7 (#29), gitleaks-action 3 (#24), docker/build-push-action 7 (#22); also move @hono/node-server to 2.x (via the overrides) to clear the two remaining moderate audit findings.",
   "Finish the second-round live passes that need only consent or setup (docs/roadmap.md table): sign in again with scripts/live/login.mjs consenting Presence.Read.All and Chat.ReadWrite (presence, editing Teams messages), run scripts/live/shared.mjs against a shared mailbox, and add a list to the sandbox SharePoint site for list-item writes.",
   "Live passes that need an app registration or a second person: register an app with admin consent and run scripts/live/apponly.mjs (and rooms, with MCP_ENABLE_ADMIN_SCOPES); have another account send an invitation to answer, and decide whether the Teams direct-message and named-person-share checks may reach someone.",
   "Then, when the owner decides, publish 0.1.0 once (docs/releasing.md: a 7-day granular NPM_TOKEN, since the repo has no secret set; final README; live tests; tag v0.1.0). Before ~January 2027, when 2FA-bypass tokens stop publishing. Unmaintained after that.",
